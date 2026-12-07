@@ -1,29 +1,71 @@
 {
- "gerado": "29/11/2026 11:56",
+ "gerado": "07/12/2026 11:56",
  "alertas": [
   {
-   "id": "b6208c",
-   "tipo": "amarelo",
+   "id": "c2cec6",
+   "tipo": "vermelho",
    "ap": "AP213",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP213 (1ª Fungicida+Inseticida)\nAplicada 40,4 de 95,7 ha (42,2%), último lançamento 21/11.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: b6208c"
+   "texto": "🔴 ALERTA DE ESTOQUE · AP213 (1ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- LEVERAGE SANITY HULK: saldo negativo (-4,039 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: c2cec6"
   },
   {
-   "id": "6e56dc",
-   "tipo": "amarelo",
+   "id": "545d54",
+   "tipo": "vermelho",
    "ap": "AP214",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP214 (1ª Pós-Emergente)\nAplicada 14,1 de 133,7 ha (10,5%), último lançamento 21/11.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 6e56dc"
+   "texto": "🔴 ALERTA DE ESTOQUE · AP214 (1ª Pós-Emergente)\nA AP NÃO pode ser finalizada:\n- LEVERAGE SANITY HULK: saldo negativo (-4,039 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 545d54"
   },
   {
-   "id": "7da790",
-   "tipo": "amarelo",
-   "ap": "AP215",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP215 (2ª Pós-Emergente)\nAplicada 17,5 de 141,3 ha (12,4%), último lançamento 20/11.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 7da790"
+   "id": "0b2014",
+   "tipo": "vermelho",
+   "ap": "AP201",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP201 (Adubação Foliar)\nA AP NÃO pode ser finalizada:\n- LEVERAGE SANITY HULK: saldo negativo (-4,039 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 0b2014"
   },
   {
    "id": "02d4d6",
    "tipo": "vermelho",
    "ap": "AP203",
    "texto": "🔴 ALERTA DE ESTOQUE · AP203 (3° Biológico)\nA AP NÃO pode ser finalizada:\n- METHARIZIUM: estoque insuficiente (faltam 545,888 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 02d4d6"
+  },
+  {
+   "id": "e7a425",
+   "tipo": "amarelo",
+   "ap": "AP206",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP206 (Adubação Foliar)\nAplicada 98,7 de 100,0 ha (98,7%), último lançamento 29/11.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: e7a425"
+  },
+  {
+   "id": "c76471",
+   "tipo": "vermelho",
+   "ap": "AP224",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP224 (2ª Pós-Emergente)\nA AP NÃO pode ser finalizada:\n- FERT  GROWON AMINO 1X20 LT: saldo negativo (-360,496 l)\n- BORO 10: estoque insuficiente (faltam 12,800 l)\n- SEEDDRY NI: saldo negativo (-25,800 kg)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: c76471"
+  },
+  {
+   "id": "2e2f96",
+   "tipo": "vermelho",
+   "ap": "AP227",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP227 (1ª Pós-Emergente)\nA AP NÃO pode ser finalizada:\n- BORO 10: estoque insuficiente (faltam 4,938 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 2e2f96"
+  },
+  {
+   "id": "4d092e",
+   "tipo": "vermelho",
+   "ap": "AP228",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP228 (1ª Pós-Emergente)\nA AP NÃO pode ser finalizada:\n- BORO 10: estoque insuficiente (faltam 30,900 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 4d092e"
+  },
+  {
+   "id": "8a2eba",
+   "tipo": "amarelo",
+   "ap": "AP229",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP229 (1ª Pós-Emergente)\nAplicada 143,7 de 145,0 ha (99,1%), último lançamento 01/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 8a2eba"
+  },
+  {
+   "id": "98259c",
+   "tipo": "vermelho",
+   "ap": "AP232",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP232 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- SEEDDRY NI: saldo negativo (-25,800 kg)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 98259c"
+  },
+  {
+   "id": "87a058",
+   "tipo": "vermelho",
+   "ap": "AP236",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP236 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- SEEDDRY NI: saldo negativo (-25,800 kg)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 87a058"
   }
  ]
 }
