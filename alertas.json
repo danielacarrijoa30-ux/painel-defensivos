@@ -1,17 +1,4 @@
 {
- "gerado": "07/12/2026 14:57",
- "alertas": [
-  {
-   "id": "9e37db",
-   "tipo": "vermelho",
-   "ap": "AP232",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP232 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- SULFATO MAGNESIO ULTRA: saldo negativo (-54,158 kg)\n- SEEDDRY NI: saldo negativo (-4,923 kg)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 9e37db"
-  },
-  {
-   "id": "b26119",
-   "tipo": "vermelho",
-   "ap": "AP236",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP236 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- SEEDDRY NI: saldo negativo (-4,923 kg)\n- SULFATO MAGNESIO ULTRA: saldo negativo (-54,158 kg)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: b26119"
-  }
- ]
+ "gerado": "07/12/2026 15:23",
+ "alertas": []
 }
