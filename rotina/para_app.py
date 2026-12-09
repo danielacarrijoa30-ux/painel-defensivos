@@ -16,7 +16,15 @@ i = h.rfind('</main>'); j = h.find('<footer', i); k = h.find('</footer>', j)
 h = h[:i] + EXTRA + '\n</main>' + h[i+7:j] + RODAPE + h[k+9:]
 h = aliviar(h)   # ficha das APs guardada uma vez só (limite de 16 MB do Artifact / tamanho do app)
 try:
-    h = faixa_alertas(h, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estoque.json'))   # faixa de estoque (se houver estoque.json)
+    # faixa no topo: SEM os alertas de estoque (pedido da Daniela, 09/12/2026); fica só a "possível conclusão"
+    _ce = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estoque.json')
+    if os.path.exists(_ce):
+        _E = json.load(open(_ce, encoding='utf-8'))
+        _E['previsao'] = []
+        _E['aps'] = [a for a in _E.get('aps', []) if a.get('situacao') == 'POSSÍVEL CONCLUSÃO']
+        _cs = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estoque_faixa.json')
+        json.dump(_E, open(_cs, 'w', encoding='utf-8'), ensure_ascii=False)
+        h = faixa_alertas(h, _cs)
 except Exception as e:
     print('aviso: faixa de alertas não aplicada:', e)
 # base (data/hora dos dados)

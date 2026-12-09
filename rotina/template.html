@@ -163,6 +163,7 @@ details.tal table{margin:0 0 8px}
 details.tal .det2{padding:0 10px 4px}
 .pg{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:12px;margin-bottom:12px}
 .pg h2{margin:0 0 10px}
+#fgraf .rd[id^="p-fgraf-f"]:not(#p-fgraf-fvolta):checked~.pg,#fgraf .rd[id^="p-fgraf-f"]:not(#p-fgraf-fvolta):checked~.acc,#fgraf .rd[id^="p-fgraf-f"]:not(#p-fgraf-fvolta):checked~.nota,#fgraf .rd[id^="p-fgraf-f"]:not(#p-fgraf-fvolta):checked~.vleg{display:none!important}#fgraf .pn[data-p="fvolta"]{display:none!important}#fgraf .fvolta{display:inline-block;margin:0 0 10px;font-weight:700;background:var(--verde);color:#fff;border-color:var(--verde)}
 .pn{position:relative}.fechav{position:absolute;top:0;right:0;font-weight:700;background:#fff;border-color:var(--verm)!important;color:var(--verm)!important;padding:5px 12px;font-size:13px}.pn:has(.fechav)>h2{padding-right:190px}
 @media (max-width:640px){.pn:has(.fechav)>h2{padding-right:0;padding-top:40px}}
 .vis>summary{list-style:none;cursor:pointer;z-index:2}.vis>summary::-webkit-details-marker{display:none}.vis[open]>summary .ab,.vis:not([open])>summary .fc{display:none}.vis:not([open])>summary{border-color:var(--verde)!important;color:#fff!important;background:var(--verde)}.vis:not([open])::after{content:'Visualização fechada · toque em "Abrir visualização" para ver os talhões novamente';display:block;color:var(--cinza);font-size:13px;margin:4px 0 8px}
@@ -1274,8 +1275,9 @@ const svgEst = (e) => {
     <div class="pg"><h2>1. Linha do tempo dos talhões<small>faixa cinza = do plantio até hoje · ◆ = dia em que chega aos ${LIM} dias · ● = fungicida aplicado, com a faixa de ${INT} dias de proteção · linha preta = hoje</small></h2>${leg}<div class="tlw">${svg}</div></div>
     ${FUN.map((f, i) => `<div class="pg"><h2>${2 + i}. Funil do ${ord(f.N)} fungicida<small>área plantada em cada etapa${f.N > 1 ? ` · o ${ord(f.N)} entra ${INT} dias depois do ${ord(f.N - 1)}` : ''} · toque numa linha para ver os talhões</small></h2>${f.html}</div>`).join('')}
     <div class="pg"><h2>${2 + FUN.length}. Calendário das próximas 3 semanas<small>hectares que chegam ao ponto do 1º fungicida (amarelo) ou vencem os ${INT} dias (verde) · toque no dia para ver os talhões</small></h2>${calH}</div>`
-    + FUN.flatMap(f => f.E.map(e => pn(e.p, false, `${e.n}<small>${f0(e.ha)} ha · ${e.l.length} talhão(ões)</small>`, e.l.map(linhaN).join('') || '<div class="vazio">Nenhum talhão.</div>'))).join('')
-    + cal.map(c => pn('fc' + c.s, false, `${diaSem(c.s)}, ${br(c.s)}<small>${f0(c.a)} ha chegam ao ponto · ${f0(c.b)} ha vencem os ${INT} dias</small>`, [...c.ven, ...c.ent].map(linhaTal).join('') || '<div class="vazio">Nada neste dia.</div>')).join('');
+    + pn('fvolta', false, '', '')
+    + FUN.flatMap(f => f.E.map(e => pn(e.p, false, `<button class="chip fvolta" data-p="fvolta">← Voltar aos gráficos</button><br>${ord(f.N)} fungicida · ${e.n}<small>${f0(e.ha)} ha · ${e.l.length} talhão(ões)</small>`, e.l.map(linhaN).join('') || '<div class="vazio">Nenhum talhão.</div>'))).join('')
+    + cal.map(c => pn('fc' + c.s, false, `<button class="chip fvolta" data-p="fvolta">← Voltar aos gráficos</button><br>${diaSem(c.s)}, ${br(c.s)}<small>${f0(c.a)} ha chegam ao ponto · ${f0(c.b)} ha vencem os ${INT} dias</small>`, [...c.ven, ...c.ent].map(linhaTal).join('') || '<div class="vazio">Nada neste dia.</div>')).join('');
 })();
 
 /* ---------- Variedades e Talhões: tratamentos aplicados ---------- */
