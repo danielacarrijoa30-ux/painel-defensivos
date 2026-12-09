@@ -1249,6 +1249,11 @@ const svgEst = (e) => {
     if (x.st === 'rec') txt.push('receita ' + r.aps.map(a => a.ap).join(', '));
     return `<details class="tal ${x.st === 'falta' ? 'pend' : x.st === 'rec' ? 'az' : x.st === 'chega' ? 'amr' : ''}"><summary><b>${esc(r.t)}${estTal(r.t)}</b><span class="r"><span class="badge" style="background:${c}22;color:${c}">${x.st ? NOME[x.st] : 'aplicado'}</span></span>
     <span class="x">${txt.join(' · ')}</span></summary><div class="det2">${talInfo(r.t, [...(x.rn ? x.rn.aps : []), ...r.aps.map(a => a.ap)])}</div></details>`; };
+  window._fPrazo = (apN, tt) => { const r = rows.find(x => x.k === _nk(tt)); if (!r || !setF.has(apN)) return null;
+    const own = r.rd.findIndex(u => u.aps.has(apN)), R = r.rd;
+    const prev = own >= 0 ? R.slice(0, own) : (R.length && R[R.length - 1].ha < r.area * 0.95 ? R.slice(0, -1) : R);
+    const N = prev.length + 1, due = N === 1 ? r.ponto : T(prev[prev.length - 1].fim) + INT * day;
+    return {N, due, apl: own >= 0 ? T(R[own].ini) : null, hoje}; };
   const FUN = NS.map(N => { const L = funN(N);
     const ETP = [['apl', `${ord(N)} fungicida aplicado`, COR.prot, x => x.apl], ['rec', 'Receita solicitada', COR.rec, x => x.st === 'rec' ? x.resto : 0],
       ['fal', N === 1 ? `Falta solicitar (passou de ${LIM} dias)` : `Falta solicitar (passou ${INT} dias do ${ord(N - 1)})`, COR.falta, x => x.st === 'falta' ? x.resto : 0],
@@ -1304,7 +1309,14 @@ const svgEst = (e) => {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px">${kv.map(x => `<div><small style="color:var(--cinza);display:block">${x[0]}</small><b>${esc(String(x[1]))}</b></div>`).join('')}</div>
       <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--verde);margin:12px 0 4px">Talhões da AP · ${a.tal.length}</h3>
       ${[...a.tal].sort((p, q) => ordT(p.t, q.t)).map(t => { const fin = t.sit === 'Finalizada'; const cor = fin ? '#3d6320' : t.apl > 0 ? '#b7791f' : '#c62828';
-        return `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--borda);font-size:13px"><span><b>${esc(t.t)}</b></span><span style="text-align:right"><span style="color:${cor};font-weight:700">${fin ? 'Concluído' + (t.fim ? ' ' + dBR(t.fim) : '') : t.apl > 0 ? 'Em andamento' : 'Em aberto'}</span><br><small>${fmt(t.apl, 2)} de ${fmt(t.solc ?? t.rec, 2)} ha</small></span></div>`; }).join('')}
+        const vE = EST_T[_nk(t.t)], fp = window._fPrazo ? window._fPrazo(a.ap, t.t) : null, dd = (x, y) => Math.round((x - y) / 864e5), isoD = x => new Date(x).toISOString().slice(0, 10);
+        let prz = '';
+        if (fp) { const ref = fin ? (t.fim ? new Date(t.fim + 'T12:00:00').getTime() : fp.apl) : fp.hoje, at = ref != null ? dd(ref, fp.due) : null, rot = `${fp.N}º fungicida do talhão · prazo ${dBR(isoD(fp.due))}`;
+          if (at != null) prz = fin ? (at > 0 ? `<b style="color:#c62828">aplicado com ${at} dia(s) de atraso</b>` : '<b style="color:#3d6320">aplicado no prazo</b>')
+            : (at > 0 ? `<b style="color:#c62828">atrasado há ${at} dia(s)</b>` : at >= -3 ? `<b style="color:#b7791f">no prazo · vence em ${-at} dia(s)</b>` : `<b style="color:#3d6320">no prazo · faltam ${-at} dias</b>`);
+          prz = `<br><small>${rot}</small>${prz ? '<br><small>' + prz + '</small>' : ''}`; }
+        const estH = vE ? `<br><small>hoje${estTal(t.t)} · ${vE.das} dias após o plantio${fin && t.fim ? estNa(t.t, t.fim, 'na aplicação') : ''}</small>` : '';
+        return `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--borda);font-size:13px"><span><b>${esc(t.t)}</b>${estH}${prz}</span><span style="text-align:right"><span style="color:${cor};font-weight:700">${fin ? 'Concluído' + (t.fim ? ' ' + dBR(t.fim) : '') : t.apl > 0 ? 'Em andamento' : 'Em aberto'}</span><br><small>${fmt(t.apl, 2)} de ${fmt(t.solc ?? t.rec, 2)} ha</small></span></div>`; }).join('')}
       <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--verde);margin:12px 0 4px">Produtos · ${(d.prods || []).length}</h3>
       ${(d.prods || []).map(p => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--borda);font-size:13px"><span><b>${esc((p.nome || '').replace(/\s{2,}.*$/, ''))}</b><br><small style="color:var(--cinza)">${esc(p.tipo || '')}</small></span><span style="text-align:right">${p.dose != null ? fmt(p.dose, p.dose < 10 ? 3 : 2) + ' ' + esc(p.ud || '') : '—'}<br><small>${p.tot != null ? 'total ' + fmt(p.tot, 1) + ' ' + esc(p.un || '') : ''}</small></span></div>`).join('')}</div>`; };
   const apHdr = (ap, extra) => `<span style="flex:1;min-width:0"><b class="aplink" data-ap="${ap}" style="color:var(--verde);text-decoration:underline dotted;cursor:pointer">${ap} ⓘ</b> · ${ativ(ap)}${extra || ''}</span>`;
