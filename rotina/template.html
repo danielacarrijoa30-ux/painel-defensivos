@@ -1194,11 +1194,12 @@ const svgEst = (e) => {
 (() => {
   const el = document.getElementById('fgraf');
   const INT = 15, day = 864e5, T = s => new Date(s + 'T12:00:00').getTime(), iso = t => new Date(t).toISOString().slice(0, 10), br = s => s.slice(8, 10) + '/' + s.slice(5, 7);
-  const ehF = a => /fungic/i.test(a.ativ || '') || ((a.det || {}).prods || []).some(p => /fungic/i.test(p.tipo || ''));
+  const NAOF = /tratamento de semente|plantio|inoculante|biol[oó]gic|corretiv/i;
+  const ehF = a => !NAOF.test(a.ativOrig || a.ativ || '') && (/fungic/i.test(a.ativ || '') || ((a.det || {}).prods || []).some(p => /fungic/i.test(p.tipo || '')));
   const setF = new Set(aps.filter(ehF).map(a => a.ap));
   const am = []; aps.filter(a => /1ª\s*fungic/i.test(a.ativ || '')).forEach(a => a.tal.forEach(t => { const v = EST_T[_nk(t.t)]; if (v && a.dsol) am.push(Math.round((T(a.dsol) - T(v.dmed)) / day)); }));
   const LIM = am.length ? Math.round(am.reduce((s, x) => s + x, 0) / am.length) : 28;
-  const ev = [...APONT.filter(x => setF.has(x.ap) && x.fim), ...(D.apab || []).filter(x => setF.has(x.ap))].map(x => ({k: _nk(x.t), d: x.fim, ha: x.ha, ap: x.ap}));
+  const ev = [...APONT.filter(x => setF.has(x.ap) && x.fim), ...(D.apab || []).filter(x => setF.has(x.ap))].filter(x => x.fim).map(x => ({k: _nk(x.t), d: x.fim, ha: x.ha, ap: x.ap}));
   const rec = {}; atr.filter(a => setF.has(a.ap)).forEach(a => a.tal.forEach(t => { if ((t.apl || 0) < (t.solc ?? t.rec ?? 0)) (rec[_nk(t.t)] = rec[_nk(t.t)] || []).push(a); }));
   const hoje = T(D.hoje);
   const COR = {prot: '#6ba021', logo: '#d9a21b', venc: '#c62828', rec: '#1f5fa0', falta: '#c62828', chega: '#d9a21b', ainda: '#9aa293'};
@@ -1208,7 +1209,10 @@ const svgEst = (e) => {
     let st; if (datas.length) { const vc = last + INT * day; st = vc < hoje ? 'venc' : (vc - hoje) / day <= 3 ? 'logo' : 'prot'; }
     else if (rec[k]) st = 'rec'; else if (ponto <= hoje) st = 'falta'; else if ((ponto - hoje) / day <= 7) st = 'chega'; else st = 'ainda';
     const resto = area - apl, stR = resto > area * 0.05 ? (rec[k] ? 'rec' : ponto <= hoje ? 'falta' : (ponto - hoje) / day <= 7 ? 'chega' : 'ainda') : null;
-    return {t: o.t, k, v: o.v[0], area, datas, ponto, last, apl, st, resto, stR, aps: rec[k] || []};
+    const rd = []; [...e].sort((a, b) => a.d.localeCompare(b.d)).forEach(x => { const u = rd[rd.length - 1];
+      if (u && (T(x.d) - T(u.ini)) / day <= 5) { u.fim = x.d; u.ha += x.ha; u.aps.add(x.ap); } else rd.push({ini: x.d, fim: x.d, ha: x.ha, aps: new Set([x.ap])}); });
+    rd.forEach(u => { u.ha = Math.min(u.ha, area); });
+    return {t: o.t, k, v: o.v[0], area, datas, ponto, last, apl, st, resto, stR, rd, aps: rec[k] || []};
   }).sort((a, b) => a.v.dmed.localeCompare(b.v.dmed) || a.t.localeCompare(b.t, 'pt', {numeric: true}));
   const NOME = {prot: 'protegido', logo: 'vence em até 3 dias', venc: 'intervalo vencido', rec: 'receita solicitada', falta: 'falta solicitar', chega: 'chega ao ponto em 7 dias', ainda: 'ainda não chegou'};
   const f0 = n => fmt(n, 0);
@@ -1223,15 +1227,37 @@ const svgEst = (e) => {
     r.datas.forEach(d => { const t = T(d); svg += `<rect x="${X(t)}" y="${y + 3}" width="${X(t + INT * day) - X(t)}" height="11" rx="4" fill="${COR[r.st]}" opacity=".35"/><circle cx="${X(t)}" cy="${y + 8.5}" r="4.5" fill="${COR[r.st]}" stroke="#fff"/>`; });
     if (!r.datas.length || r.stR) { const c = COR[r.datas.length ? r.stR : r.st]; svg += `<path d="M${X(r.ponto)} ${y + 2} l5.5 6.5 l-5.5 6.5 l-5.5 -6.5z" fill="${c}" stroke="#fff"/>`; } });
   svg += `<line x1="${X(hoje)}" y1="14" x2="${X(hoje)}" y2="${H - 20}" stroke="#222" stroke-width="2"/><text x="${X(hoje) + 4}" y="${H - 6}" fill="#222" font-weight="700" font-size="11">hoje ${br(D.hoje)}</text></svg>`;
-  // 2. funil por área
-  const ETP = [['f-apl', 'Fungicida aplicado', COR.prot, r => r.apl], ['f-rec', 'Receita solicitada', COR.rec, r => (r.datas.length ? (r.stR === 'rec' ? r.resto : 0) : r.st === 'rec' ? r.area : 0)],
-    ['f-fal', `Falta solicitar (passou de ${LIM} dias)`, COR.falta, r => (r.datas.length ? (r.stR === 'falta' ? r.resto : 0) : r.st === 'falta' ? r.area : 0)],
-    ['f-che', 'Chega ao ponto em 7 dias', COR.chega, r => (r.datas.length ? (r.stR === 'chega' ? r.resto : 0) : r.st === 'chega' ? r.area : 0)],
-    ['f-ain', 'Ainda não chegou', COR.ainda, r => (r.datas.length ? (r.stR === 'ainda' ? r.resto : 0) : r.st === 'ainda' ? r.area : 0)]];
-  const tot = rows.reduce((s, r) => s + r.area, 0);
-  const E = ETP.map(([p, n, c, fn]) => { const l = rows.filter(r => fn(r) > 0.01); return {p, n, c, l, ha: l.reduce((s, r) => s + fn(r), 0)}; });
-  const funil = `${E.map(e => `<button class="pgbar fnr" data-p="${e.p}"><span class="fnl">${e.n}</span><span class="ddt"><i style="width:${(e.ha / tot * 100).toFixed(1)}%;background:${e.c}"></i></span><b>${f0(e.ha)} ha</b><small>${fmt(e.ha / tot * 100, 0)}% · ${e.l.length} talhão(ões)</small></button>`).join('')}
+  // 2. funil de cada fungicida (1º, 2º, 3º…): aplicações foliares com fungicida em sequência no talhão (mesma rodada = até 5 dias)
+  const tot = rows.reduce((s, r) => s + r.area, 0), ord = n => n + 'º';
+  const funN = N => rows.map(r => { const R = r.rd, rn = R[N - 1], apl = rn ? rn.ha : 0, resto = Math.max(0, r.area - apl);
+    let st = null, pt = null;
+    if (resto > r.area * 0.05) {
+      const alvo = R.length && R[R.length - 1].ha >= r.area * 0.95 ? R.length + 1 : Math.max(1, R.length);
+      if (N === 1) pt = r.ponto; else if (R[N - 2]) pt = T(R[N - 2].fim) + INT * day;
+      if (rec[r.k] && N === alvo) st = 'rec'; else if (pt == null) st = 'ainda'; else st = pt <= hoje ? 'falta' : (pt - hoje) / day <= 7 ? 'chega' : 'ainda';
+    }
+    return {r, N, rn, apl, resto: st ? resto : 0, st, pt}; });
+  const maxR = Math.max(0, ...rows.map(r => r.rd.length));
+  const NS = []; for (let N = 1; N <= Math.max(1, maxR + 1); N++) { const L = funN(N);
+    if (N <= Math.max(1, maxR) || L.some(x => ['rec', 'falta', 'chega'].includes(x.st) && x.resto > 0.01)) NS.push(N); }
+  const linhaN = x => { const r = x.r, c = COR[x.st || 'prot'];
+    const txt = [`${r.v.das} dias após o plantio · ${f0(r.area)} ha`];
+    if (x.rn) txt.push(`${ord(x.N)} fungicida em ${br(x.rn.ini)}${x.rn.fim !== x.rn.ini ? ' a ' + br(x.rn.fim) : ''} (${fmt(x.apl, 1)} ha · ${[...x.rn.aps].join(', ')})`);
+    if (x.st) txt.push(`falta ${fmt(x.resto, 1)} ha`);
+    if (x.st && x.pt != null && x.st !== 'rec') txt.push((x.N === 1 ? 'ponto do 1º fungicida ' : `${INT} dias do ${ord(x.N - 1)} em `) + br(iso(x.pt)));
+    if (x.st === 'ainda' && x.N > 1 && !r.rd[x.N - 2]) txt.push(`aguardando o ${ord(x.N - 1)}`);
+    if (x.st === 'rec') txt.push('receita ' + r.aps.map(a => a.ap).join(', '));
+    return `<details class="tal ${x.st === 'falta' ? 'pend' : x.st === 'rec' ? 'az' : x.st === 'chega' ? 'amr' : ''}"><summary><b>${esc(r.t)}${estTal(r.t)}</b><span class="r"><span class="badge" style="background:${c}22;color:${c}">${x.st ? NOME[x.st] : 'aplicado'}</span></span>
+    <span class="x">${txt.join(' · ')}</span></summary><div class="det2">${talInfo(r.t, [...(x.rn ? x.rn.aps : []), ...r.aps.map(a => a.ap)])}</div></details>`; };
+  const FUN = NS.map(N => { const L = funN(N);
+    const ETP = [['apl', `${ord(N)} fungicida aplicado`, COR.prot, x => x.apl], ['rec', 'Receita solicitada', COR.rec, x => x.st === 'rec' ? x.resto : 0],
+      ['fal', N === 1 ? `Falta solicitar (passou de ${LIM} dias)` : `Falta solicitar (passou ${INT} dias do ${ord(N - 1)})`, COR.falta, x => x.st === 'falta' ? x.resto : 0],
+      ['che', N === 1 ? 'Chega ao ponto em 7 dias' : `Completa ${INT} dias do ${ord(N - 1)} em até 7 dias`, COR.chega, x => x.st === 'chega' ? x.resto : 0],
+      ['ain', N === 1 ? 'Ainda não chegou' : `Ainda não chegou (dentro dos ${INT} dias ou aguardando o ${ord(N - 1)})`, COR.ainda, x => x.st === 'ainda' ? x.resto : 0]];
+    const E = ETP.map(([p, n, c, fn]) => { const l = L.filter(x => fn(x) > 0.01); return {p: `fn${N}-${p}`, n, c, l, ha: l.reduce((s, x) => s + fn(x), 0)}; });
+    const html = `${E.map(e => `<button class="pgbar fnr" data-p="${e.p}"><span class="fnl">${e.n}</span><span class="ddt"><i style="width:${(e.ha / tot * 100).toFixed(1)}%;background:${e.c}"></i></span><b>${f0(e.ha)} ha</b><small>${fmt(e.ha / tot * 100, 0)}% · ${e.l.length} talhão(ões)</small></button>`).join('')}
     <div class="sbar" style="margin-top:10px">${E.map(e => e.ha ? `<span class="sg" style="width:${(e.ha / tot * 100).toFixed(2)}%;background:${e.c}">${e.ha / tot > .08 ? `<b>${f0(e.ha)} ha</b>` : ''}</span>` : '').join('')}</div>`;
+    return {N, E, html}; });
   // 3. calendário 21 dias
   const cal = []; for (let k = 0; k < 21; k++) { const t = hoje + k * day;
     const ent = rows.filter(r => !r.datas.length && !r.aps.length && Math.round((r.ponto - t) / day) === 0), ven = rows.filter(r => r.last && Math.round((r.last + INT * day - t) / day) === 0);
@@ -1239,11 +1265,11 @@ const svgEst = (e) => {
   const mxc = Math.max(1, ...cal.map(c => c.a + c.b));
   const calH = `<div class="graf fcal">${cal.map(c => `<button class="c" data-p="fc${c.s}"><b>${c.a + c.b ? f0(c.a + c.b) : ''}</b><span class="cb" style="height:${((c.a + c.b) / mxc * 78).toFixed(0)}%"><i style="flex:${c.b.toFixed(1)};background:${COR.prot}"></i><i style="flex:${c.a.toFixed(1)};background:${COR.chega}"></i></span>${diaSem(c.s).slice(0, 3)}<br>${br(c.s)}</button>`).join('')}</div>`;
   const leg = `<div class="vleg">${['prot', 'rec', 'chega', 'falta', 'ainda'].map(k => `<span><i style="background:${COR[k]}"></i>${NOME[k]}${k === 'falta' ? ' / vencido' : k === 'chega' ? ' / vence logo' : ''}</span>`).join('')}</div>`;
-  el.innerHTML = `<div class="nota">1º fungicida aos <b>${LIM} dias após o plantio</b> (média de quando o Rafael solicitou as receitas de "1ª Fungicida") · intervalo de <b>${INT} dias</b> entre aplicações · plantio = data média de semeadura do talhão no Farmbox.</div>
+  el.innerHTML = `<div class="nota">1º fungicida aos <b>${LIM} dias após o plantio</b> (média de quando o Rafael solicitou as receitas de "1ª Fungicida") · intervalo de <b>${INT} dias</b> entre aplicações · plantio = data média de semeadura do talhão no Farmbox · conta como fungicida toda aplicação foliar com produto fungicida (Tratamento de Sementes e Biológico + Inoculante não contam); aplicações no mesmo talhão com até 5 dias de diferença são a mesma rodada.</div>
     <div class="pg"><h2>1. Linha do tempo dos talhões<small>faixa cinza = do plantio até hoje · ◆ = dia em que chega aos ${LIM} dias · ● = fungicida aplicado, com a faixa de ${INT} dias de proteção · linha preta = hoje</small></h2>${leg}<div class="tlw">${svg}</div></div>
-    <div class="pg"><h2>2. Funil do 1º fungicida<small>área plantada em cada etapa · toque numa linha para ver os talhões</small></h2>${funil}</div>
-    <div class="pg"><h2>3. Calendário das próximas 3 semanas<small>hectares que chegam ao ponto do 1º fungicida (amarelo) ou vencem os ${INT} dias (verde) · toque no dia para ver os talhões</small></h2>${calH}</div>`
-    + E.map(e => pn(e.p, false, `${e.n}<small>${f0(e.ha)} ha · ${e.l.length} talhão(ões)</small>`, e.l.map(linhaTal).join('') || '<div class="vazio">Nenhum talhão.</div>')).join('')
+    ${FUN.map((f, i) => `<div class="pg"><h2>${2 + i}. Funil do ${ord(f.N)} fungicida<small>área plantada em cada etapa${f.N > 1 ? ` · o ${ord(f.N)} entra ${INT} dias depois do ${ord(f.N - 1)}` : ''} · toque numa linha para ver os talhões</small></h2>${f.html}</div>`).join('')}
+    <div class="pg"><h2>${2 + FUN.length}. Calendário das próximas 3 semanas<small>hectares que chegam ao ponto do 1º fungicida (amarelo) ou vencem os ${INT} dias (verde) · toque no dia para ver os talhões</small></h2>${calH}</div>`
+    + FUN.flatMap(f => f.E.map(e => pn(e.p, false, `${e.n}<small>${f0(e.ha)} ha · ${e.l.length} talhão(ões)</small>`, e.l.map(linhaN).join('') || '<div class="vazio">Nenhum talhão.</div>'))).join('')
     + cal.map(c => pn('fc' + c.s, false, `${diaSem(c.s)}, ${br(c.s)}<small>${f0(c.a)} ha chegam ao ponto · ${f0(c.b)} ha vencem os ${INT} dias</small>`, [...c.ven, ...c.ent].map(linhaTal).join('') || '<div class="vazio">Nada neste dia.</div>')).join('');
 })();
 
