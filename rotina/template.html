@@ -1198,11 +1198,14 @@ const svgEst = (e) => {
   const el = document.getElementById('fgraf');
   const INT = 15, day = 864e5, T = s => new Date(s + 'T12:00:00').getTime(), iso = t => new Date(t).toISOString().slice(0, 10), br = s => s.slice(8, 10) + '/' + s.slice(5, 7);
   const NAOF = /tratamento de semente|plantio|inoculante|biol[oó]gic|corretiv/i;
-  const ehF = a => !NAOF.test(a.ativOrig || a.ativ || '') && (/fungic/i.test(a.ativ || '') || ((a.det || {}).prods || []).some(p => /fungic/i.test(p.tipo || '')));
+  // critério do Rafael (09/12/2026): conta como fungicida a aplicação foliar com fungicida do programa; ATTILA (fluopiram, mofo-branco) sozinho não conta
+  const SOMOFO = /attila|fluopi/i, fungP = a => ((a.det || {}).prods || []).filter(p => /fungic/i.test(p.tipo || ''));
+  const ehF = a => !NAOF.test(a.ativOrig || a.ativ || '') && fungP(a).some(p => !SOMOFO.test(p.nome || ''));
   const setF = new Set(aps.filter(ehF).map(a => a.ap));
+  const DAPMIN = 20, dapOk = (t, d) => { const v = EST_T[_nk(t)]; return !v || !d || (T(d.slice(0, 10)) - T(v.dmed)) / day >= DAPMIN; };
   const am = []; aps.filter(a => /1ª\s*fungic/i.test(a.ativ || '')).forEach(a => a.tal.forEach(t => { const v = EST_T[_nk(t.t)]; if (v && a.dsol) am.push(Math.round((T(a.dsol) - T(v.dmed)) / day)); }));
   const LIM = am.length ? Math.round(am.reduce((s, x) => s + x, 0) / am.length) : 28;
-  const ev = [...APONT.filter(x => setF.has(x.ap) && x.fim), ...(D.apab || []).filter(x => setF.has(x.ap))].filter(x => x.fim).map(x => ({k: _nk(x.t), d: x.fim, ha: x.ha, ap: x.ap}));
+  const ev = [...APONT.filter(x => setF.has(x.ap) && x.fim), ...(D.apab || []).filter(x => setF.has(x.ap))].filter(x => x.fim && dapOk(x.t, x.fim)).map(x => ({k: _nk(x.t), d: x.fim, ha: x.ha, ap: x.ap}));
   const rec = {}; atr.filter(a => setF.has(a.ap)).forEach(a => a.tal.forEach(t => { if ((t.apl || 0) < (t.solc ?? t.rec ?? 0)) (rec[_nk(t.t)] = rec[_nk(t.t)] || []).push(a); }));
   const hoje = T(D.hoje);
   const COR = {prot: '#6ba021', logo: '#d9a21b', venc: '#c62828', rec: '#1f5fa0', falta: '#c62828', chega: '#d9a21b', ainda: '#9aa293'};
@@ -1274,7 +1277,7 @@ const svgEst = (e) => {
   const mxc = Math.max(1, ...cal.map(c => c.a + c.b));
   const calH = `<div class="graf fcal">${cal.map(c => `<button class="c" data-p="fc${c.s}"><b>${c.a + c.b ? f0(c.a + c.b) : ''}</b><span class="cb" style="height:${((c.a + c.b) / mxc * 78).toFixed(0)}%"><i style="flex:${c.b.toFixed(1)};background:${COR.prot}"></i><i style="flex:${c.a.toFixed(1)};background:${COR.chega}"></i></span>${diaSem(c.s).slice(0, 3)}<br>${br(c.s)}</button>`).join('')}</div>`;
   const leg = `<div class="vleg">${['prot', 'rec', 'chega', 'falta', 'ainda'].map(k => `<span><i style="background:${COR[k]}"></i>${NOME[k]}${k === 'falta' ? ' / vencido' : k === 'chega' ? ' / vence logo' : ''}</span>`).join('')}</div>`;
-  el.innerHTML = `<div class="nota">1º fungicida aos <b>${LIM} dias após o plantio</b> (média de quando o Rafael solicitou as receitas de "1ª Fungicida") · intervalo de <b>${INT} dias</b> entre aplicações · plantio = data média de semeadura do talhão no Farmbox · conta como fungicida toda aplicação foliar com produto fungicida (Tratamento de Sementes e Biológico + Inoculante não contam); aplicações no mesmo talhão com até 5 dias de diferença são a mesma rodada.</div>
+  el.innerHTML = `<div class="nota">1º fungicida aos <b>${LIM} dias após o plantio</b> (média de quando o Rafael solicitou as receitas de "1ª Fungicida") · intervalo de <b>${INT} dias</b> entre aplicações · plantio = data média de semeadura do talhão no Farmbox · conta como fungicida a aplicação foliar com fungicida do programa, a partir de 20 dias após o plantio (critério do Rafael: ATTILA sozinho, que é para mofo-branco, Tratamento de Sementes e Biológico + Inoculante não contam); aplicações no mesmo talhão com até 5 dias de diferença são a mesma rodada.</div>
     <div class="pg"><h2>1. Linha do tempo dos talhões<small>faixa cinza = do plantio até hoje · ◆ = dia em que chega aos ${LIM} dias · ● = fungicida aplicado, com a faixa de ${INT} dias de proteção · linha preta = hoje</small></h2>${leg}<div class="tlw">${svg}</div></div>
     ${FUN.map((f, i) => `<div class="pg"><h2>${2 + i}. Funil do ${ord(f.N)} fungicida<small>área plantada em cada etapa${f.N > 1 ? ` · o ${ord(f.N)} entra ${INT} dias depois do ${ord(f.N - 1)}` : ''} · toque numa linha para ver os talhões</small></h2>${f.html}</div>`).join('')}
     <div class="pg"><h2>${2 + FUN.length}. Calendário das próximas 3 semanas<small>hectares que chegam ao ponto do 1º fungicida (amarelo) ou vencem os ${INT} dias (verde) · toque no dia para ver os talhões</small></h2>${calH}</div>`
