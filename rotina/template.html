@@ -247,6 +247,7 @@ footer div{margin:2px 0}
     <button data-s="variedades">Variedades</button>
     <button data-s="talhoes">Talhões</button>
     <button data-s="calendario">Calendário</button>
+    <button data-s="solicit">APs solicitadas</button>
     <button data-s="sementes">Sementes e sulco</button>
     <button data-s="fungicidas">Fungicidas</button>
     <button data-s="fgraf">Gráficos de fungicidas</button>
@@ -276,6 +277,7 @@ footer div{margin:2px 0}
   <section id="variedades" class="sec"></section>
   <section id="talhoes" class="sec"></section>
   <section id="calendario" class="sec"></section>
+  <section id="solicit" class="sec"></section>
   <section id="sementes" class="sec"></section>
 </main>
 <footer><div class="fmarca"><b>Daniela Carrijo</b> · Assessoria Estratégica em Gestão do Agronegócio</div>
@@ -283,7 +285,7 @@ footer div{margin:2px 0}
 <div>Agropecuária Duarte · dados do Farmbox</div></footer>
 <script>
 const D = __DADOS__;
-const TT = {sementes:'Tratamento de semente e sulco de plantio', calendario:'O que foi feito em cada dia', resumo:'Resumo', estadios:'Estágio vegetativo conforme data da semeadura', atrasos:'Talhões com aplicação atrasada', concluidos:'Talhões concluídos', fungicidas:'Intervalo de fungicidas', fgraf:'Gráficos de fungicidas', talfrota:'Talhão por frota', produtos:'Produtos aplicados', desvio:'Desvio da aplicação', desvdata:'Desvio de data: receita × aplicação realizada', tipo:'Pacote de aplicação (por grupo de material)', sete:'Aplicações nos últimos 7 dias', frotas:'Frotas', variedades:'Tratamentos por variedade', talhoes:'Tudo que foi aplicado em cada talhão'};
+const TT = {sementes:'Tratamento de semente e sulco de plantio', calendario:'O que foi feito em cada dia', solicit:'Calendário das APs solicitadas', resumo:'Resumo', estadios:'Estágio vegetativo conforme data da semeadura', atrasos:'Talhões com aplicação atrasada', concluidos:'Talhões concluídos', fungicidas:'Intervalo de fungicidas', fgraf:'Gráficos de fungicidas', talfrota:'Talhão por frota', produtos:'Produtos aplicados', desvio:'Desvio da aplicação', desvdata:'Desvio de data: receita × aplicação realizada', tipo:'Pacote de aplicação (por grupo de material)', sete:'Aplicações nos últimos 7 dias', frotas:'Frotas', variedades:'Tratamentos por variedade', talhoes:'Tudo que foi aplicado em cada talhão'};
 const fmt = (v, c = 1) => (v || 0).toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c});
 const fq = v => v == null ? '—' : fmt(v, v < 10 ? 3 : 2);
 const dBR = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '—';
@@ -1404,6 +1406,43 @@ const svgEst = (e) => {
     const dica = '<div class="nota">Toque no dia para ver tudo que foi aplicado nele. O número em verde são os hectares aplicados no dia.</div>';
     document.getElementById('calendario').innerHTML = meses.map(k => { const [y, m] = k.split('-').map(Number); return pn('cm' + k, k === mAtual, `${MES[m - 1]} de ${y}<small>toque no dia</small>`, mchips(k) + grade(k) + dica); }).join('')
       + dias.map(d => pn('cd' + d, false, `${DSEM[new Date(d + 'T12:00:00').getDay()]}, ${dBR(d)}<small>calendário</small>`, mchips(d.slice(0, 7)) + grade(d.slice(0, 7), d) + detalhe(d))).join('');
+  })();
+  /* ---- Calendário das APs solicitadas (data da receita) ---- */
+  (() => {
+    const el = document.getElementById('solicit'); if (!el) return;
+    const MES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    const DSEM = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const L = aps.filter(a => a.dsol);
+    const byD = {}; L.forEach(a => { (byD[a.dsol] = byD[a.dsol] || []).push(a); });
+    const dias = Object.keys(byD).sort(); if (!dias.length) { el.innerHTML = '<div class="vazio">Nenhuma AP solicitada.</div>'; return; }
+    const meses = []; { let [y, m] = dias[0].split('-').map(Number); const [y1, m1] = (dias[dias.length - 1] > D.hoje ? dias[dias.length - 1] : D.hoje).split('-').map(Number);
+      while (y < y1 || (y === y1 && m <= m1)) { meses.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } } }
+    const mAtual = meses[meses.length - 1];
+    const sitA = a => a.sit === 'Finalizada' ? ['Concluída' + (a.fim ? ' ' + dBR(a.fim) : ''), '#3d6320', 'fin'] : a.apl > 0 ? ['Em andamento', '#b7791f', 'and'] : ['Em aberto há ' + a.dias + ' dia(s)', '#c62828', 'abe'];
+    const corDia = d => { const l = byD[d] || []; return l.some(a => a.sit !== 'Finalizada' && !(a.apl > 0)) ? '#c62828' : l.some(a => a.sit !== 'Finalizada') ? '#b7791f' : 'var(--verde)'; };
+    const mchips = sel => `<div class="mchips">${meses.map(k => { const [y, m] = k.split('-').map(Number); return `<button class="chip${k === sel ? ' dsel' : ''}" data-p="sm${k}">${MES[m - 1]}${meses.some(z => z.slice(0, 4) !== meses[0].slice(0, 4)) ? ' ' + y : ''}</button>`; }).join('')}</div>`;
+    const grade = (k, selDia) => { const [y, m] = k.split('-').map(Number); const ini = new Date(y, m - 1, 1).getDay(), nd = new Date(y, m, 0).getDate();
+      let h = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<div class="dw">${x}</div>`).join('');
+      for (let i = 0; i < ini; i++) h += '<div class="dv"></div>';
+      for (let d = 1; d <= nd; d++) { const iso = k + '-' + String(d).padStart(2, '0'), n = (byD[iso] || []).length;
+        h += n ? `<button class="chip v${iso === selDia ? ' dsel' : ''}" data-p="sd${iso}">${d}<small style="color:${iso === selDia ? '#fff' : corDia(iso)}">${n} AP${n > 1 ? 's' : ''}</small></button>` : `<div class="chip nul" style="cursor:default">${d}<small></small></div>`; }
+      return `<div class="dgrid">${h}</div>`; };
+    const cardAP = a => { const [st, cor] = sitA(a);
+      return `<div style="border:1px solid var(--borda);border-left:4px solid ${cor};border-radius:10px;padding:8px 10px;margin:8px 0;background:#fff">
+        <div style="display:flex;justify-content:space-between;gap:8px">${apHdr(a.ap, '<br><span style="font-weight:400;font-size:13px">solicitada em ' + dBR(a.dsol) + '</span>')}<span style="text-align:right;white-space:nowrap"><b style="color:${cor}">${st}</b><br><small>${fmt(a.apl, 1)} de ${fmt(a.sol, 1)} ha</small></span></div>
+        <div style="margin-top:6px">${[...a.tal].sort((p, q) => ordT(p.t, q.t)).map(t => { const fp = window._fPrazo ? window._fPrazo(a.ap, t.t) : null; let pz = '';
+          if (fp && t.sit !== 'Finalizada') { const at = Math.round((fp.hoje - fp.due) / 864e5); pz = at > 0 ? ` · <b style="color:#c62828">fungicida atrasado ${at} dia(s)</b>` : ` · <b style="color:#3d6320">fungicida no prazo (até ${dBR(new Date(fp.due).toISOString().slice(0, 10))})</b>`; }
+          return `<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px dashed var(--borda);font-size:13px"><span><b>${esc(t.t)}</b>${estTal(t.t)}<small>${pz}</small></span><span style="white-space:nowrap">${t.sit === 'Finalizada' ? '<span style="color:#3d6320">feito</span>' : fmt(t.apl, 1) + ' / ' + fmt(t.solc ?? t.rec, 1) + ' ha'}</span></div>`; }).join('')}</div></div>`; };
+    const detalhe = d => { const l = (byD[d] || []).sort((a, b) => b.n - a.n), dt = new Date(d + 'T12:00:00');
+      const n = k => l.filter(a => sitA(a)[2] === k).length;
+      return `<div class="pg"><h2 style="margin-top:0">${DSEM[dt.getDay()]}, ${dBR(d)}<small>${l.length} AP(s) solicitada(s) · ${fmt(l.reduce((s, a) => s + a.sol, 0), 1)} ha · ${n('fin')} concluída(s) · ${n('and')} em andamento · ${n('abe')} em aberto</small></h2>${l.map(cardAP).join('')}</div>`; };
+    const abertas = L.filter(a => a.sit !== 'Finalizada').sort((a, b) => a.dsol.localeCompare(b.dsol) || a.n - b.n);
+    const ult7 = L.filter(a => (new Date(D.hoje + 'T12:00:00') - new Date(a.dsol + 'T12:00:00')) / 864e5 <= 7);
+    const kp = `<div class="kpis"><button class="kpi ruim" data-p="sabe"><b>${abertas.length}</b><span>APs solicitadas ainda abertas</span></button><div class="kpi"><b>${fmt(abertas.reduce((s, a) => s + Math.max(0, a.sol - a.apl), 0), 0)}</b><span>ha ainda por aplicar</span></div><div class="kpi"><b>${ult7.length}</b><span>APs solicitadas nos últimos 7 dias</span></div></div>`;
+    const leg = '<div class="nota">Cada dia mostra quantas APs (receitas) foram solicitadas nele. Cor do número: <b style="color:#c62828">vermelho</b> = tem AP em aberto · <b style="color:#b7791f">amarelo</b> = em andamento · <b style="color:var(--verde)">verde</b> = todas concluídas. Toque no dia para ver as APs, os talhões, o estágio e o prazo do fungicida.</div>';
+    el.innerHTML = kp + meses.map(k => { const [y, m] = k.split('-').map(Number); return pn('sm' + k, k === mAtual, `${MES[m - 1]} de ${y}<small>APs pela data em que foram solicitadas · toque no dia</small>`, mchips(k) + grade(k) + leg); }).join('')
+      + dias.map(d => pn('sd' + d, false, `${DSEM[new Date(d + 'T12:00:00').getDay()]}, ${dBR(d)}<small>APs solicitadas neste dia</small>`, mchips(d.slice(0, 7)) + grade(d.slice(0, 7), d) + detalhe(d))).join('')
+      + pn('sabe', false, `APs solicitadas ainda abertas<small>${abertas.length} AP(s) · da mais antiga para a mais nova</small>`, abertas.map(cardAP).join('') || '<div class="vazio">Nenhuma.</div>');
   })();
   /* ---- Tratamento de semente e sulco de plantio ---- */
   (() => {

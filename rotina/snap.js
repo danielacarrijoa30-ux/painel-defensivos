@@ -36,7 +36,7 @@ function enxugar(h) {
   fs.writeFileSync(out, enxugar(html));
   const c = await b.newContext({javaScriptEnabled: false}); const q = await c.newPage();
   await q.goto('file://' + path.resolve(out));
-  const ok = await q.evaluate(() => !!document.querySelector('#s-resumo') && document.querySelectorAll('.sec').length === 17);
+  const ok = await q.evaluate(() => !!document.querySelector('#s-resumo') && document.querySelectorAll('.sec').length === 18);
   console.log(JSON.stringify({erros: errs, ok, bytes: fs.statSync(out).size}));
   await b.close(); if (errs.length || !ok) process.exit(1);
 })();
