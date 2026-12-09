@@ -1233,19 +1233,20 @@ const svgEst = (e) => {
   // 2. funil de cada fungicida (1º, 2º, 3º…): aplicações foliares com fungicida em sequência no talhão (mesma rodada = até 5 dias)
   const tot = rows.reduce((s, r) => s + r.area, 0), ord = n => n + 'º';
   const funN = N => rows.map(r => { const R = r.rd, rn = R[N - 1], apl = rn ? rn.ha : 0, resto = Math.max(0, r.area - apl);
-    let st = null, pt = null;
-    if (resto > r.area * 0.05) {
+    let st = null, pt = null; const cob = rn && R.length > N && resto > r.area * 0.05 ? R[N] : null;   // resto do talhão já recebeu o fungicida seguinte
+    if (resto > r.area * 0.05 && !cob) {
       const alvo = R.length && R[R.length - 1].ha >= r.area * 0.95 ? R.length + 1 : Math.max(1, R.length);
       if (N === 1) pt = r.ponto; else if (R[N - 2]) pt = T(R[N - 2].fim) + INT * day;
       if (rec[r.k] && N === alvo) st = 'rec'; else if (pt == null) st = 'ainda'; else st = pt <= hoje ? 'falta' : (pt - hoje) / day <= 7 ? 'chega' : 'ainda';
     }
-    return {r, N, rn, apl, resto: st ? resto : 0, st, pt}; });
+    return {r, N, rn, apl, resto: st ? resto : 0, st, pt, cob, sobra: resto}; });
   const maxR = Math.max(0, ...rows.map(r => r.rd.length));
   const NS = []; for (let N = 1; N <= Math.max(1, maxR + 1); N++) { const L = funN(N);
     if (N <= Math.max(1, maxR) || L.some(x => ['rec', 'falta', 'chega'].includes(x.st) && x.resto > 0.01)) NS.push(N); }
   const linhaN = x => { const r = x.r, c = COR[x.st || 'prot'];
     const txt = [`${r.v.das} dias após o plantio · ${f0(r.area)} ha`];
     if (x.rn) txt.push(`${ord(x.N)} fungicida em ${br(x.rn.ini)}${x.rn.fim !== x.rn.ini ? ' a ' + br(x.rn.fim) : ''} (${fmt(x.apl, 1)} ha · ${[...x.rn.aps].join(', ')})`);
+    if (x.cob) txt.push(`o restante (${fmt(x.sobra, 1)} ha) não recebeu o ${ord(x.N)}, mas já recebeu o ${ord(x.N + 1)} em ${br(x.cob.ini)}`);
     if (x.st) txt.push(`falta ${fmt(x.resto, 1)} ha`);
     if (x.st && x.pt != null && x.st !== 'rec') txt.push((x.N === 1 ? 'ponto do 1º fungicida ' : `${INT} dias do ${ord(x.N - 1)} em `) + br(iso(x.pt)));
     if (x.st === 'ainda' && x.N > 1 && !r.rd[x.N - 2]) txt.push(`aguardando o ${ord(x.N - 1)}`);
