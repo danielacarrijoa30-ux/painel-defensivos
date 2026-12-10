@@ -1,4 +1,11 @@
 {
- "gerado": "09/12/2026 14:56",
- "alertas": []
+ "gerado": "09/12/2026 21:03",
+ "alertas": [
+  {
+   "id": "593433",
+   "tipo": "vermelho",
+   "ap": "AP248",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP248 (1ª Fungicida)\nA AP NÃO pode ser finalizada:\n- STARTER MANGANES PLATINO BD 20LT: saldo negativo (-30,320 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 593433"
+  }
+ ]
 }
