@@ -1,4 +1,11 @@
 {
- "gerado": "10/12/2026 14:56",
- "alertas": []
+ "gerado": "10/12/2026 17:57",
+ "alertas": [
+  {
+   "id": "0b5c31",
+   "tipo": "amarelo",
+   "ap": "AP240",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP240 (2ª Fungicida+Inseticida)\nAplicada 52,1 de 53,0 ha (98,3%), último lançamento 10/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 0b5c31"
+  }
+ ]
 }
