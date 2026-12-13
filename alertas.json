@@ -1,11 +1,17 @@
 {
- "gerado": "12/12/2026 22:08",
+ "gerado": "13/12/2026 14:43",
  "alertas": [
   {
    "id": "0b5c31",
    "tipo": "amarelo",
    "ap": "AP240",
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP240 (2ª Fungicida+Inseticida)\nAplicada 52,1 de 53,0 ha (98,3%), último lançamento 10/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 0b5c31"
+  },
+  {
+   "id": "cb4819",
+   "tipo": "amarelo",
+   "ap": "AP253",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP253 (2ª Fungicida+Inseticida)\nAplicada 251,1 de 253,0 ha (99,2%), último lançamento 13/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: cb4819"
   }
  ]
 }
