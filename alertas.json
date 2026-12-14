@@ -1,4 +1,11 @@
 {
- "gerado": "14/12/2026 15:10",
- "alertas": []
+ "gerado": "14/12/2026 15:49",
+ "alertas": [
+  {
+   "id": "197c0b",
+   "tipo": "amarelo",
+   "ap": "AP254",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP254 (2ª Fungicida+Inseticida)\nAplicada 71,3 de 72,0 ha (99,0%), último lançamento 13/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 197c0b"
+  }
+ ]
 }
