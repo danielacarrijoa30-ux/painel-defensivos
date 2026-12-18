@@ -1,5 +1,5 @@
 {
- "gerado": "18/12/2026 12:45",
+ "gerado": "18/12/2026 13:53",
  "alertas": [
   {
    "id": "b40c6a",
@@ -20,16 +20,10 @@
    "texto": "🔴 ALERTA DE ESTOQUE · AP264 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- PARDELA: saldo negativo (-19,830 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 1f8a92"
   },
   {
-   "id": "db109d",
+   "id": "72135d",
    "tipo": "vermelho",
    "ap": "AP266",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP266 (2ª Fungicida)\nA AP NÃO pode ser finalizada:\n- METHARIZIUM: estoque insuficiente (faltam 209,814 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: db109d"
-  },
-  {
-   "id": "e84f47",
-   "tipo": "amarelo",
-   "ap": "AP267",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP267 (3ª Fungicida+Inseticida)\nAplicada 25,7 de 26,0 ha (98,8%), último lançamento 17/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: e84f47"
+   "texto": "🔴 ALERTA DE ESTOQUE · AP266 (2ª Fungicida)\nA AP NÃO pode ser finalizada:\n- PRIORI XTRA: saldo negativo (-47,685 l)\n- METHARIZIUM: saldo negativo (-209,814 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 72135d"
   }
  ]
 }
