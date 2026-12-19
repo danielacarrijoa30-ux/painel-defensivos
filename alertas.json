@@ -1,5 +1,5 @@
 {
- "gerado": "19/12/2026 11:59",
+ "gerado": "19/12/2026 16:06",
  "alertas": [
   {
    "id": "b40c6a",
@@ -12,6 +12,12 @@
    "tipo": "vermelho",
    "ap": "AP264",
    "texto": "🔴 ALERTA DE ESTOQUE · AP264 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- PARDELA: saldo negativo (-19,830 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 1f8a92"
+  },
+  {
+   "id": "e14321",
+   "tipo": "amarelo",
+   "ap": "AP269",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP269 (2ª Fungicida+Inseticida)\nAplicada 141,9 de 144,0 ha (98,5%), último lançamento 19/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: e14321"
   }
  ]
 }
