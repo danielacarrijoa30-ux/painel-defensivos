@@ -1,5 +1,5 @@
 {
- "gerado": "21/12/2026 12:09",
+ "gerado": "21/12/2026 15:55",
  "alertas": [
   {
    "id": "b40c6a",
@@ -20,16 +20,10 @@
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP270 (2ª Fungicida+Inseticida)\nAplicada 80,5 de 160,0 ha (50,3%), último lançamento 19/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 01c759"
   },
   {
-   "id": "edcf29",
-   "tipo": "vermelho",
+   "id": "66579b",
+   "tipo": "amarelo",
    "ap": "AP273",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP273 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- FOX XPRO SC450: saldo negativo (-56,380 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: edcf29"
-  },
-  {
-   "id": "47ae9b",
-   "tipo": "vermelho",
-   "ap": "AP286",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP286 (3ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- FOX XPRO SC450: estoque insuficiente (faltam 16,000 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 47ae9b"
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP273 (2ª Fungicida+Inseticida)\nAplicada 27,3 de 67,0 ha (40,7%), último lançamento 19/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 66579b"
   },
   {
    "id": "7d4f67",
