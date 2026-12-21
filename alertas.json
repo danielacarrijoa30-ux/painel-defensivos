@@ -1,5 +1,5 @@
 {
- "gerado": "21/12/2026 10:30",
+ "gerado": "21/12/2026 10:47",
  "alertas": [
   {
    "id": "b40c6a",
@@ -12,12 +12,6 @@
    "tipo": "vermelho",
    "ap": "AP264",
    "texto": "🔴 ALERTA DE ESTOQUE · AP264 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- PARDELA: saldo negativo (-19,830 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 1f8a92"
-  },
-  {
-   "id": "86d89a",
-   "tipo": "vermelho",
-   "ap": "AP290",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP290 (2ª Fungicida)\nA AP NÃO pode ser finalizada:\n- METHARIZIUM: estoque insuficiente (faltam 459,800 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 86d89a"
   },
   {
    "id": "01c759",
