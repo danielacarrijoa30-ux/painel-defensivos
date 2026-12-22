@@ -1,17 +1,11 @@
 {
- "gerado": "21/12/2026 22:22",
+ "gerado": "22/12/2026 13:42",
  "alertas": [
   {
-   "id": "b40c6a",
+   "id": "cbeb8a",
    "tipo": "amarelo",
-   "ap": "AP261",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP261 (2ª Fungicida+Inseticida)\nAplicada 28,7 de 30,0 ha (95,8%), último lançamento 15/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: b40c6a"
-  },
-  {
-   "id": "1f8a92",
-   "tipo": "vermelho",
-   "ap": "AP264",
-   "texto": "🔴 ALERTA DE ESTOQUE · AP264 (2ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- PARDELA: saldo negativo (-19,830 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 1f8a92"
+   "ap": "AP265",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP265 (3ª Fungicida+Inseticida)\nAplicada 37,0 de 80,0 ha (46,2%), último lançamento 16/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: cbeb8a"
   },
   {
    "id": "01c759",
@@ -30,12 +24,6 @@
    "tipo": "amarelo",
    "ap": "AP276",
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP276 (3ª Fungicida+Inseticida)\nAplicada 110,6 de 205,2 ha (53,9%), último lançamento 21/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 7d4f67"
-  },
-  {
-   "id": "5c5bf9",
-   "tipo": "amarelo",
-   "ap": "AP279",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP279 (3ª Fungicida+Inseticida)\nAplicada 54,5 de 55,0 ha (99,1%), último lançamento 20/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 5c5bf9"
   }
  ]
 }
