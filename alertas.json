@@ -1,5 +1,5 @@
 {
- "gerado": "22/12/2026 15:08",
+ "gerado": "22/12/2026 18:57",
  "alertas": [
   {
    "id": "cbeb8a",
@@ -8,22 +8,10 @@
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP265 (3ª Fungicida+Inseticida)\nAplicada 37,0 de 80,0 ha (46,2%), último lançamento 16/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: cbeb8a"
   },
   {
-   "id": "01c759",
+   "id": "c1ab04",
    "tipo": "amarelo",
-   "ap": "AP270",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP270 (2ª Fungicida+Inseticida)\nAplicada 80,5 de 160,0 ha (50,3%), último lançamento 19/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 01c759"
-  },
-  {
-   "id": "66579b",
-   "tipo": "amarelo",
-   "ap": "AP273",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP273 (2ª Fungicida+Inseticida)\nAplicada 27,3 de 67,0 ha (40,7%), último lançamento 19/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 66579b"
-  },
-  {
-   "id": "7d4f67",
-   "tipo": "amarelo",
-   "ap": "AP276",
-   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP276 (3ª Fungicida+Inseticida)\nAplicada 110,6 de 205,2 ha (53,9%), último lançamento 21/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 7d4f67"
+   "ap": "AP288",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP288 (3ª Fungicida+Inseticida)\nAplicada 167,6 de 170,0 ha (98,6%), último lançamento 22/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: c1ab04"
   }
  ]
 }
