@@ -1,5 +1,5 @@
 {
- "gerado": "23/12/2026 13:34",
+ "gerado": "23/12/2026 18:56",
  "alertas": [
   {
    "id": "cbeb8a",
@@ -12,6 +12,12 @@
    "tipo": "amarelo",
    "ap": "AP288",
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP288 (3ª Fungicida+Inseticida)\nAplicada 167,6 de 170,0 ha (98,6%), último lançamento 22/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: c1ab04"
+  },
+  {
+   "id": "9d8a12",
+   "tipo": "vermelho",
+   "ap": "AP297",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP297 (3ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- MELYRA: estoque insuficiente (faltam 31,697 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 9d8a12"
   }
  ]
 }
