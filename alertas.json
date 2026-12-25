@@ -1,5 +1,5 @@
 {
- "gerado": "24/12/2026 18:59",
+ "gerado": "24/12/2026 23:31",
  "alertas": [
   {
    "id": "cbeb8a",
@@ -12,6 +12,12 @@
    "tipo": "amarelo",
    "ap": "AP288",
    "texto": "🟡 POSSÍVEL CONCLUSÃO · AP288 (3ª Fungicida+Inseticida)\nAplicada 167,6 de 170,0 ha (98,6%), último lançamento 22/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: c1ab04"
+  },
+  {
+   "id": "24b33d",
+   "tipo": "amarelo",
+   "ap": "AP296",
+   "texto": "🟡 POSSÍVEL CONCLUSÃO · AP296 (3ª Fungicida+Inseticida)\nAplicada 40,3 de 68,0 ha (59,3%), último lançamento 23/12.\nSe já terminou, escrevam FINAL no comentário do último lançamento no Farmbox. Ref: 24b33d"
   },
   {
    "id": "9d8a12",
