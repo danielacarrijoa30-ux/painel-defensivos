@@ -1,4 +1,29 @@
 {
- "gerado": "30/12/2026 19:46",
- "alertas": []
+ "gerado": "31/12/2026 14:09",
+ "alertas": [
+  {
+   "id": "794090",
+   "tipo": "vermelho",
+   "ap": "AP311",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP311 (Inseticida)\nA AP NÃO pode ser finalizada:\n- APROACH POWER: estoque insuficiente (faltam 24,414 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 794090"
+  },
+  {
+   "id": "dff430",
+   "tipo": "vermelho",
+   "ap": "AP312",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP312 (Inseticida)\nA AP NÃO pode ser finalizada:\n- APROACH POWER: estoque insuficiente (faltam 74,820 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: dff430"
+  },
+  {
+   "id": "073423",
+   "tipo": "vermelho",
+   "ap": "AP313",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP313 (Inseticida)\nA AP NÃO pode ser finalizada:\n- APROACH POWER: estoque insuficiente (faltam 98,562 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 073423"
+  },
+  {
+   "id": "584e8a",
+   "tipo": "vermelho",
+   "ap": "AP317",
+   "texto": "🔴 ALERTA DE ESTOQUE · AP317 (3ª Fungicida+Inseticida)\nA AP NÃO pode ser finalizada:\n- APROACH POWER: estoque insuficiente (faltam 28,920 l)\nA rotina nunca finaliza AP com saldo negativo ou não verificável e não ajusta estoque. Ref: 584e8a"
+  }
+ ]
 }
